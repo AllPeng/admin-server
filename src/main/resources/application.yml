@@ -1,0 +1,29 @@
+server:
+  port: 30080
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/dba?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 12345678
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+jwt:
+  secret: YWRtaW4tc2VydmVyLWp3dC1zZWNyZXQta2V5LTIwMjQ=
+  expiration: 86400000
+
+logging:
+  level:
+    org.example.admin: debug
