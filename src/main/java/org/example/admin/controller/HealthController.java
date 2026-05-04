@@ -15,8 +15,4 @@ public class HealthController {
         return Result.ok("admin-server is running");
     }
 
-    @PostMapping
-    public Result<String> health2(@RequestBody ChangeDTO dto) {
-        return Result.ok(dto.toString());
-    }
 }
