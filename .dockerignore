@@ -1,0 +1,10 @@
+*.iml
+.idea/
+.git/
+.gitignore
+*.md
+docs/
+.env
+docker-compose.yml
+Dockerfile
+.dockerignore
