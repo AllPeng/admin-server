@@ -70,3 +70,34 @@ CREATE TABLE sys_role_menu (
     UNIQUE KEY uk_role_menu (role_id, menu_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='角色菜单关联';
 ```
+
+---
+
+## 2026-05-04 — 登录日志表
+
+```sql
+-- 登录登出日志
+CREATE TABLE sys_login_log (
+    id           BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    user_id      BIGINT       NOT NULL COMMENT '用户ID',
+    username     VARCHAR(64)  NOT NULL COMMENT '用户名',
+    login_type   VARCHAR(32)  NOT NULL COMMENT '登录方式: caas/password/other',
+    ip           VARCHAR(64)  DEFAULT NULL COMMENT 'IP地址',
+    user_agent   VARCHAR(256) DEFAULT NULL COMMENT '浏览器UA',
+    status       TINYINT      DEFAULT 1 COMMENT '1登录 0登出',
+    create_time  DATETIME     DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (id),
+    KEY idx_user_id (user_id),
+    KEY idx_username (username),
+    KEY idx_create_time (create_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='登录登出日志';
+```
+
+---
+
+## 2026-05-04 — 关联表补充时间字段
+
+```sql
+ALTER TABLE sys_user_role ADD COLUMN create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '角色分配时间';
+ALTER TABLE sys_role_menu ADD COLUMN create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '菜单分配时间';
+```
